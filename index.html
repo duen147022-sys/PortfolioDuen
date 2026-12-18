@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th"> <!-- ระบุว่าเนื้อหาหลักของหน้าเว็บนี้เป็นภาษาไทย -->
+<head>
+    <meta charset="UTF-8"> <!-- เข้ารหัสตัวอักษร UTF-8 รองรับภาษาไทยและอีโมจิไม่ให้เพี้ยน -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ปรับสัดส่วนหน้าจอให้เหมาะกับมือถือและแท็บเล็ต -->
+    <meta name="description" content="Personal Portfolio Website - Duen Lungwi"> <!-- คำอธิบายเว็บสั้นๆ สำหรับเสิร์ชและแชร์ลิงก์ -->
+    <title>Duen Lungwi | Cute Blue Portfolio ♡</title> <!-- ชื่อที่จะโชว์บนแท็บของเบราว์เซอร์ -->
+    
+    <!-- เชื่อมต่อฟอนต์ภาษาไทยสวยๆ จาก Google Fonts (Mali สำหรับหัวข้อ, Prompt สำหรับเนื้อหา) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- เชื่อมต่อไฟล์ตกแต่ง CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- พื้นหลังดาวและสัญลักษณ์วิบวับตกแต่ง -->
+<div class="bg-stars">
+    <span class="decor-star star-1">✦</span>
+    <span class="decor-star star-2">✿</span>
+    <span class="decor-star star-3">♡</span>
+    <span class="decor-star star-4">✦</span>
+    <span class="decor-star star-5">✧</span>
+    <span class="decor-star star-6">✿</span>
+</div>
+
+<!-- ส่วนหัวเว็บและแถบเมนูนำทาง -->
+<header>
+    <!-- แถบวัดระยะการเลื่อนอ่านด้านบนสุด (ความกว้างจะวิ่งตาม Scroll ใน script.js) -->
+    <div id="scroll-progress"></div>
+
+    <nav class="navbar">
+        <!-- โลโก้ชื่อเว็บ กดแล้วเลื่อนกลับไปด้านบนสุด (#home) -->
+        <a href="#home" class="logo">Duen's Portfolio <span>♡</span></a>
+
+        <div class="nav-right">
+            <!-- เมนูนำทางไปยังส่วนต่างๆ ของหน้า -->
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#works">Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- ปุ่มสลับโหมดกลางวัน / โหมดกลางคืน -->
+            <button id="theme-toggle" class="theme-btn" title="สลับโหมดสีหน้าเว็บ">🌙</button>
+
+            <!-- ปุ่มเมนู 3 ขีด สำหรับเปิด-ปิดเมนูบนหน้าจอมือถือ -->
+            <button class="menu-toggle" aria-label="เปิดเมนู">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- เนื้อหาหลักของเว็บไซต์ -->
+<main>
+    <!-- 1. HERO SECTION: ส่วนต้อนรับหน้าแรก -->
+    <section id="home" class="hero">
+        <!-- ฝั่งซ้าย: ข้อความแนะนำตัวและปุ่มกด -->
+        <div class="hero-text reveal">
+            <span class="badge-welcome">WELCOME TO MY PORTFOLIO ✿</span> <!-- ป้ายต้อนรับ -->
+            <h1>Hello, I'm <br><span>Duen Lungwi</span></h1> <!-- ชื่อหลัก -->
+
+            <!-- ตำแหน่ง/คำบรรยายที่เปลี่ยนตัวอักษรอัตโนมัติด้วย Typing Effect -->
+            <div class="typing-wrapper">
+                <h2>Digital Business Technology Student</h2>
+                <span class="cursor">|</span> <!-- ขีดเคอร์เซอร์กระพริบ -->
+            </div>
+
+            <p>
+                สวัสดีค่ะ ยินดีต้อนรับเข้าสู่เว็บไซต์ Portfolio ของเดือน 
+                เว็บไซต์นี้รวบรวมประวัติส่วนตัว ความสามารถ 
+                และผลงานสร้างสรรค์ด้านการออกแบบและเทคโนโลยีดิจิทัลค่ะ
+            </p>
+
+            <!-- ปุ่มกดเลื่อนไปยังส่วนผลงานและส่วนติดต่อ -->
+            <div class="hero-buttons">
+                <a href="#works" class="btn">ดูผลงานของฉัน ♡</a>
+                <a href="#contact" class="btn-outline">ติดต่อฉัน ✉</a>
+            </div>
+        </div>
+
+        <!-- ฝั่งขวา: รูปโปรไฟล์และองค์ประกอบตกแต่ง -->
+        <div class="hero-image reveal">
+            <div class="circle"></div> <!-- วงกลมสีฟ้าด้านหลังรูป -->
+            <div class="circle-ring"></div> <!-- วงแหวนเส้นประหมุนช้าๆ รอบวงกลม -->
+            <img src="images/1.png" alt="รูปโปรไฟล์ของ นางสาวเดือน ลุงวิ"> <!-- รูปโปรไฟล์ -->
+            <!-- ไอคอนลอยตกแต่ง -->
+            <span class="floating-icon star1">✦</span>
+            <span class="floating-icon star2">✧</span>
+            <span class="floating-icon heart">♡</span>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT ME: ส่วนประวัติส่วนตัว -->
+    <section id="about" class="section reveal">
+        <p class="subtitle">GET TO KNOW ME</p>
+        <h2>About Me ♡</h2>
+
+        <div class="about-box">
+            <div class="about-text">
+                <div class="about-header">
+                    <span class="about-tag">🎓 Digital Business Technology</span> <!-- ป้ายสาขาวิชา -->
+                    <h3>สวัสดีค่ะ ฉันชื่อ นางสาวเดือน ลุงวิ</h3>
+                </div>
+
+                <p>
+                    ฉันเป็นนักศึกษาสาขา<strong>เทคโนโลยีธุรกิจดิจิทัล</strong>
+                    มีความสนใจด้านเทคโนโลยี การออกแบบเว็บไซต์
+                    การออกแบบกราฟิก และการสร้างสรรค์สื่อดิจิทัลที่ทันสมัย
+                </p>
+
+                <p>
+                    ฉันชอบเรียนรู้สิ่งใหม่ ๆ และพัฒนาทักษะของตัวเองอยู่เสมอ
+                    เพื่อสร้างผลงานที่มีความคิดสร้างสรรค์ เข้าใจง่าย
+                    และสามารถนำไปประยุกต์ใช้ได้จริงในโลกธุรกิจ
+                </p>
+
+                <!-- กล่องสรุปจุดเด่น 3 ด้าน -->
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <strong>🎨 Creative</strong>
+                        <span>รักการออกแบบและจัดองค์ประกอบศิลป์</span>
+                    </div>
+                    <div class="highlight-item">
+                        <strong>💻 Digital</strong>
+                        <span>สนใจด้านเทคโนโลยีและสื่อดิจิทัล</span>
+                    </div>
+                    <div class="highlight-item">
+                        <strong>🌱 Learner</strong>
+                        <span>พร้อมเรียนรู้และพัฒนาทักษะใหม่เสมอ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SKILLS: ส่วนแสดงทักษะความสามารถ (มีคลาส .tilt-card สำหรับเอียง 3D ตามเมาส์) -->
+    <section id="skills" class="section skills-section reveal">
+        <p class="subtitle">WHAT I CAN DO</p>
+        <h2>My Skills ✿</h2>
+
+        <div class="skills-container">
+            <!-- การ์ดทักษะ 1 -->
+            <article class="skill-card tilt-card">
+                <div class="skill-icon">📝</div>
+                <h3>Microsoft Word</h3>
+                <p>การจัดทำเอกสาร รายงาน และจัดรูปแบบอย่างเป็นระเบียบ</p>
+                <!-- หลอดแสดงระดับทักษะ ปรับ % ความกว้างได้ที่ style="width: ...%" -->
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+            </article>
+
+            <!-- การ์ดทักษะ 2 -->
+            <article class="skill-card tilt-card">
+                <div class="skill-icon">📊</div>
+                <h3>Microsoft Excel</h3>
+                <p>การจัดการข้อมูล ตารางคำนวณ และสรุปผลข้อมูลเบื้องต้น</p>
+                <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+            </article>
+
+            <!-- การ์ดทักษะ 3 -->
+            <article class="skill-card tilt-card">
+                <div class="skill-icon">🌷</div>
+                <h3>Canva Design</h3>
+                <p>การออกแบบโปสเตอร์ อินโฟกราฟิก และสไลด์นำเสนอ</p>
+                <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+            </article>
+
+            <!-- การ์ดทักษะ 4 -->
+            <article class="skill-card tilt-card">
+                <div class="skill-icon">🎨</div>
+                <h3>Graphic & Web</h3>
+                <p>การออกแบบโลโก้ สื่อโฆษณา และพัฒนาเว็บไซต์เบื้องต้น</p>
+                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. PORTFOLIO / WORKS: ส่วนแสดงผลงาน -->
+    <section id="works" class="section reveal">
+        <p class="subtitle">MY CREATIVE WORKS</p>
+        <h2>My Portfolio ♡</h2>
+
+        <p class="section-description">
+            รวบรวมผลงานและโปรเจกต์ที่ฉันเคยสร้างสรรค์ (คลิกที่รูปเพื่อขยายดูรายละเอียด)
+        </p>
+
+        <!-- ปุ่มกรองหมวดหมู่ผลงาน (data-filter ต้องตรงกับ data-category ของการ์ด) -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">ทั้งหมด (All)</button>
+            <button class="filter-btn" data-filter="graphic">Graphic Design</button>
+            <button class="filter-btn" data-filter="competition">Competition</button>
+        </div>
+
+        <div class="works-container">
+            <!-- ผลงานชิ้นที่ 1 -->
+            <article class="work-card tilt-card" data-category="competition">
+                <div class="work-img-wrapper">
+                    <img src="images/2.jpg" alt="การแข่งขันทักษะโปรแกรมกราฟิก">
+                    <div class="work-overlay">🔍 คลิกดูรูปใหญ่</div> <!-- แสดงตอนเอาเมาส์ชี้ -->
+                </div>
+                <div class="work-info">
+                    <span>COMPETITION • PROJECT 01</span>
+                    <h3>Graphic Design Software Skills</h3>
+                    <p>การแข่งขันทักษะการใช้โปรแกรมกราฟิก</p>
+                </div>
+            </article>
+
+            <!-- ผลงานชิ้นที่ 2 -->
+            <article class="work-card tilt-card" data-category="graphic">
+                <div class="work-img-wrapper">
+                    <img src="images/3.png" alt="ผลงานออกแบบโลโก้ร้านค้า">
+                    <div class="work-overlay">🔍 คลิกดูรูปใหญ่</div>
+                </div>
+                <div class="work-info">
+                    <span>GRAPHIC DESIGN • PROJECT 02</span>
+                    <h3>Shop Logo Design</h3>
+                    <p>ผลงานการออกแบบโลโก้ร้านค้าให้ดูโดดเด่นและจดจำง่าย</p>
+                </div>
+            </article>
+
+            <!-- ผลงานชิ้นที่ 3 -->
+            <article class="work-card tilt-card" data-category="graphic">
+                <div class="work-img-wrapper">
+                    <img src="images/4.png" alt="ผลงานออกแบบโปสเตอร์ขายสินค้า">
+                    <div class="work-overlay">🔍 คลิกดูรูปใหญ่</div>
+                </div>
+                <div class="work-info">
+                    <span>GRAPHIC DESIGN • PROJECT 03</span>
+                    <h3>Product Poster Design</h3>
+                    <p>ผลงานออกแบบโปสเตอร์โฆษณาขายสินค้า</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT: ส่วนช่องทางติดต่อและฟอร์มส่งข้อความ -->
+    <section id="contact" class="section contact-section reveal">
+        <p class="subtitle">LET'S CONNECT</p>
+        <h2>Contact Me ♡</h2>
+        <p>สามารถติดต่อหรือพูดคุยกับเดือนได้ผ่านช่องทางด้านล่างเลยนะคะ</p>
+
+        <div class="contact-cards">
+            <!-- กดเพื่อคัดลอกอีเมลอัตโนมัติ (ผูกกับ #copy-email ใน script.js) -->
+            <div class="contact-item" id="copy-email" title="คลิกเพื่อคัดลอกอีเมล">
+                <span class="c-icon">📧</span>
+                <div>
+                    <strong>Email (คลิกเพื่อคัดลอก)</strong>
+                    <p>duen147022@email.com</p>
+                </div>
+            </div>
+
+            <!-- ลิงก์ไป Facebook -->
+            <a href="https://www.facebook.com/moo.n.light.714415/" target="_blank" class="contact-item">
+                <span class="c-icon">📘</span>
+                <div>
+                    <strong>Facebook</strong>
+                    <p>Mooŉ Light</p>
+                </div>
+            </a>
+
+            <!-- ลิงก์ไป Instagram -->
+            <a href="https://www.instagram.com/duuen_2/" target="_blank" class="contact-item">
+                <span class="c-icon">📷</span>
+                <div>
+                    <strong>Instagram</strong>
+                    <p>@duuen_2</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- ฟอร์มส่งข้อความ -->
+        <form class="contact-form">
+            <h3>ส่งข้อความถึงเดือน 💌</h3>
+            <input type="text" name="name" placeholder="ชื่อของคุณ *" required> <!-- ช่องกรอกชื่อ -->
+            <input type="email" name="email" placeholder="อีเมลของคุณ *" required> <!-- ช่องกรอกอีเมล -->
+            <textarea name="message" placeholder="ข้อความที่ต้องการส่ง... *" required></textarea> <!-- ช่องกรอกข้อความ -->
+            <button type="submit">ส่งข้อความ ♡</button> <!-- ปุ่มกดส่ง -->
+        </form>
+    </section>
+</main>
+
+<!-- ปุ่มลอยเลื่อนกลับขึ้นด้านบนสุด -->
+<button id="back-to-top" title="กลับขึ้นด้านบน">↑</button>
+
+<!-- กล่องสำหรับแสดงป้ายแจ้งเตือน Toast -->
+<div id="toast-box"></div>
+
+<!-- ส่วนท้ายเว็บ -->
+<footer>
+    <p class="footer-logo">Duen Lungwi Portfolio ♡</p>
+    <div class="social-links">
+        <a href="https://www.facebook.com/moo.n.light.714415/" target="_blank">Facebook</a>
+        <a href="https://www.instagram.com/duuen_2/" target="_blank">Instagram</a>
+        <a href="mailto:duen147022@email.com">Email</a>
+    </div>
+    <p class="footer-text">© 2026 My Portfolio. Made with Love ♡</p>
+</footer>
+
+<!-- เรียกใช้งานไฟล์ JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>

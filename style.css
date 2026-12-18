@@ -1,0 +1,980 @@
+/* ================= ตัวแปรสีโหมดกลางวัน (ค่าเริ่มต้น) ================= */
+:root {
+    --primary: #5aa9d8;        /* สีฟ้าหลัก */
+    --primary-dark: #438fc4;   /* สีฟ้าเข้มขึ้น */
+    --primary-light: #e2f4ff;  /* สีฟ้าอ่อนมาก */
+    --accent-pink: #f3a8ce;    /* สีชมพูพาสเทลตกแต่ง */
+    --bg-main: #f5fbff;        /* สีพื้นหลังหลัก */
+    --bg-section: #eaf7ff;     /* สีพื้นหลังของบาง Section */
+    --card-bg: #ffffff;        /* สีพื้นหลังการ์ดและกล่องต่างๆ */
+    --header-bg: rgba(255, 255, 255, 0.85); /* สีแถบเมนูด้านบนแบบกึ่งโปร่งใส */
+    --text-main: #47647c;      /* สีตัวอักษรหลัก */
+    --text-dark: #34526b;      /* สีหัวข้อตัวเข้ม */
+    --border-soft: #d5ecfa;    /* สีเส้นขอบบางๆ โทนฟ้า */
+    --shadow: 0 8px 25px rgba(114, 185, 231, 0.18); /* เงานุ่มๆ โทนฟ้า */
+}
+
+/* ตัวแปรสีโหมดกลางคืน (จะทำงานเมื่อ body มีคลาส .dark-mode) */
+body.dark-mode {
+    --primary: #7bc4f2;
+    --primary-dark: #9ed6fa;
+    --primary-light: #20374d;
+    --accent-pink: #f5b3d5;
+    --bg-main: #132232;
+    --bg-section: #182b3f;
+    --card-bg: #1e354d;
+    --header-bg: rgba(19, 34, 50, 0.88);
+    --text-main: #cbe2f5;
+    --text-dark: #ffffff;
+    --border-soft: #2c4a69;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    margin: 0;                 /* รีเซ็ตระยะขอบนอก */
+    padding: 0;                /* รีเซ็ตระยะขอบใน */
+    box-sizing: border-box;    /* รวม padding และ border เข้าไปในขนาดกล่อง */
+    scroll-behavior: smooth;   /* เลื่อนหน้าจอไปตามลิงก์แบบนุ่มนวล */
+}
+
+body {
+    font-family: 'Prompt', sans-serif; /* ฟอนต์เนื้อหาหลัก */
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.7;
+    overflow-x: hidden;        /* กันหน้าจอเลื่อนซ้ายขวาเกินขอบ */
+    transition: background 0.4s ease, color 0.4s ease; /* เปลี่ยนสีนุ่มๆ ตอนสลับโหมด */
+}
+
+h1, h2, .logo {
+    font-family: 'Mali', 'Prompt', cursive, sans-serif; /* ฟอนต์น่ารักสำหรับหัวข้อและโลโก้ */
+}
+
+/* ================= HEADER & NAVBAR ================= */
+header {
+    background: var(--header-bg);
+    backdrop-filter: blur(12px); /* เบลอฉากหลังให้ดูเหมือนกระจกฝ้า */
+    padding: 16px 8%;
+    position: sticky;            /* ตรึงแถบเมนูให้อยู่บนสุดตลอดเวลา */
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 4px 15px rgba(131, 197, 244, 0.12);
+    transition: background 0.4s ease;
+}
+
+/* แถบวัดระยะการเลื่อนอ่านหน้าเว็บด้านบนสุด */
+#scroll-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%; /* ความกว้างจะถูกอัปเดตตามระยะ Scroll ใน script.js */
+    background: linear-gradient(90deg, #72b9e7, #f3a8ce);
+    z-index: 101;
+    transition: width 0.1s ease-out;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* ซ้ายสุดโลโก้ ขวาสุดเมนูและปุ่มต่างๆ */
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-pink);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 26px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 4px;
+    transition: 0.3s;
+}
+
+/* เส้นขีดใต้เมนูที่ยืดออกเมื่อชี้หรืออยู่ในส่วนนั้น */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2.5px;
+    bottom: 0;
+    left: 0;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--primary-dark);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+/* ปุ่มสลับโหมดกลางวัน / กลางคืน */
+.theme-btn {
+    background: var(--primary-light);
+    border: 1.5px solid var(--border-soft);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    transform: rotate(20deg) scale(1.1); /* หมุนและขยายเล็กน้อยตอนเอาเมาส์ชี้ */
+}
+
+/* ปุ่มเมนูมือถือ (ซ่อนบนจอใหญ่) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 26px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 10%;
+    max-width: 1300px;
+    margin: auto;
+    background: radial-gradient(circle at top left, rgba(189, 229, 250, 0.35) 0%, transparent 60%);
+}
+
+.hero-text {
+    max-width: 550px;
+    z-index: 2;
+}
+
+.badge-welcome {
+    display: inline-block;
+    background: var(--card-bg);
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.25;
+    margin: 18px 0 12px;
+    color: var(--text-dark);
+}
+
+.hero h1 span {
+    color: var(--primary);
+    background: linear-gradient(transparent 62%, rgba(131, 197, 244, 0.35) 38%);
+}
+
+.typing-wrapper {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-family: 'Prompt', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.cursor {
+    color: var(--accent-pink);
+    font-weight: bold;
+    font-size: 22px;
+    margin-left: 3px;
+    animation: blink 0.8s infinite; /* เคอร์เซอร์กระพริบ */
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.btn, .btn-outline {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn {
+    background: linear-gradient(135deg, #72b9e7, #559fce);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(114, 185, 231, 0.35);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(85, 159, 206, 0.45);
+}
+
+.btn-outline {
+    background: var(--card-bg);
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary-light);
+    transform: translateY(-3px);
+}
+
+/* กรอบรูปโปรไฟล์และวงกลม */
+.hero-image {
+    width: 340px;
+    height: 400px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.circle {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    background: linear-gradient(135deg, #bde5fa, #e3f4ff);
+    border-radius: 50%;
+    top: 50px;
+    left: 15px;
+}
+
+body.dark-mode .circle {
+    background: linear-gradient(135deg, #274766, #355d85); /* ปรับสีวงกลมในโหมดกลางคืน */
+}
+
+.circle-ring {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 2px dashed #8cc9f0;
+    border-radius: 50%;
+    top: 40px;
+    left: 5px;
+    animation: spinSlow 25s linear infinite; /* หมุนวงแหวนเส้นประช้าๆ */
+}
+
+@keyframes spinSlow {
+    100% { transform: rotate(360deg); }
+}
+
+.hero-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    bottom: 0;
+    z-index: 2;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.15));
+}
+
+.floating-icon {
+    position: absolute;
+    z-index: 3;
+    animation: float 3s ease-in-out infinite;
+}
+
+.star1 { top: 15px; right: 5px; color: #58a8dc; font-size: 38px; }
+.star2 { bottom: 65px; left: -15px; color: var(--accent-pink); font-size: 34px; animation-delay: 0.8s; }
+.heart { top: 65px; left: -10px; color: #65b5e8; font-size: 40px; animation-delay: 0.4s; }
+
+/* ================= GENERAL SECTION ================= */
+.section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--primary);
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.section h2 {
+    font-size: 34px;
+    color: var(--primary-dark);
+    margin: 8px 0 28px;
+}
+
+/* ================= ABOUT ================= */
+.about-box {
+    max-width: 850px;
+    background: var(--card-bg);
+    margin: auto;
+    padding: 40px;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    text-align: left;
+    border: 1px solid var(--border-soft);
+}
+
+.about-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 5px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.about-text h3 {
+    color: var(--text-dark);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    margin-bottom: 14px;
+}
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border-soft);
+}
+
+.highlight-item {
+    background: var(--bg-main);
+    padding: 15px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.highlight-item strong {
+    display: block;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.highlight-item span {
+    font-size: 13px;
+}
+
+/* ================= SKILLS ================= */
+.skills-section {
+    background: var(--bg-section);
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1150px;
+    margin: 30px auto 0;
+}
+
+.skill-card {
+    background: var(--card-bg);
+    padding: 30px 20px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform-style: preserve-3d; /* รองรับการเอียง 3 มิติ */
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.skill-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    color: var(--primary-dark);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 13.5px;
+    margin-bottom: 16px;
+}
+
+/* หลอดแสดงระดับทักษะ */
+.skill-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #83c5f4, #f3a8ce);
+    border-radius: 10px;
+}
+
+/* ================= PORTFOLIO / WORKS ================= */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0 30px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 1.5px solid var(--border-soft);
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.works-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.work-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-soft);
+    text-align: left;
+    cursor: pointer;
+    transform-style: preserve-3d; /* รองรับการเอียง 3 มิติ */
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.work-card.hide {
+    display: none; /* ซ่อนการ์ดเมื่อไม่ตรงหมวดหมู่ที่กรอง */
+}
+
+.work-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 210px;
+}
+
+.work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.work-card:hover img {
+    transform: scale(1.06);
+}
+
+/* เลเยอร์ข้อความโผล่ตอนเอาเมาส์ชี้รูปผลงาน */
+.work-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(67, 143, 196, 0.78);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.work-card:hover .work-overlay {
+    opacity: 1;
+}
+
+.work-info {
+    padding: 22px;
+}
+
+.work-info span {
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.work-info h3 {
+    color: var(--text-dark);
+    font-size: 18px;
+    margin: 6px 0 8px;
+}
+
+.work-info p {
+    font-size: 14px;
+}
+
+/* ================= CONTACT ================= */
+.contact-section {
+    background: var(--bg-section);
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.contact-item {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-item:hover {
+    transform: translateY(-4px);
+}
+
+.c-icon {
+    font-size: 28px;
+    background: var(--primary-light);
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+}
+
+.contact-item strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 14px;
+}
+
+.contact-item p {
+    font-size: 14px;
+}
+
+.contact-form {
+    max-width: 540px;
+    margin: auto;
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 26px;
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form h3 {
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 14px 18px;
+    background: var(--bg-main);
+    color: var(--text-dark);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 15px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14.5px;
+    transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(114, 185, 231, 0.25);
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #72b9e7, #559fce);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(85, 159, 206, 0.4);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    background: #3d7ea8;
+    color: #ffffff;
+    padding: 32px 20px;
+}
+
+.footer-logo {
+    font-family: 'Mali', cursive;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.social-links {
+    margin: 12px 0;
+}
+
+.social-links a {
+    color: #ffffff;
+    margin: 0 12px;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.social-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.footer-text {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+/* ================= MODAL, TOAST, BACK-TO-TOP & CURSOR SPARKLE ================= */
+#image-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(19, 34, 50, 0.75);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#image-modal.show {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 28px;
+    border-radius: 26px;
+    max-width: 580px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    background: var(--bg-main);
+}
+
+.modal-content h3 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    font-size: 30px;
+    color: var(--primary);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--accent-pink);
+    transform: scale(1.2);
+}
+
+/* ปุ่มเลื่อนกลับขึ้นด้านบนสุด */
+#back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(90, 169, 216, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 90;
+}
+
+#back-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+/* กล่องป้ายแจ้งเตือน Toast */
+#toast-box {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.toast {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border-left: 5px solid var(--primary);
+    padding: 14px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    font-size: 14.5px;
+    margin-top: 10px;
+    animation: slideUp 0.3s ease;
+}
+
+/* เอฟเฟกต์ประกายวิบวับที่ลอยจางหายตามปลายเมาส์ */
+.cursor-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 14px;
+    animation: sparkleFade 0.8s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -25px) scale(0.3) rotate(120deg);
+    }
+}
+
+/* ================= ANIMATIONS & BACKGROUND DECOR ================= */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* คลาสสำหรับให้ Section ค่อยๆ ลอยขึ้นมาเมื่อเลื่อนถึง */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* หัวใจโปรยลงมา */
+.heart-rain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -40px;
+    opacity: 0.75;
+    animation: fallingHeart linear forwards;
+}
+
+@keyframes fallingHeart {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.85; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* ดาววิบวับพื้นหลัง */
+.bg-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.decor-star {
+    position: absolute;
+    animation: starTwinkle 2.5s ease-in-out infinite;
+}
+
+.star-1 { top: 15%; left: 5%; color: #83caff; font-size: 26px; }
+.star-2 { top: 28%; right: 6%; color: #f3a8ce; font-size: 22px; animation-delay: 0.5s; }
+.star-3 { top: 52%; left: 4%; color: #f3a8ce; font-size: 20px; animation-delay: 1s; }
+.star-4 { top: 68%; right: 5%; color: #83caff; font-size: 28px; animation-delay: 0.7s; }
+.star-5 { top: 85%; left: 10%; color: #83caff; font-size: 22px; animation-delay: 1.3s; }
+.star-6 { top: 18%; right: 22%; color: #f3a8ce; font-size: 18px; animation-delay: 0.3s; }
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.7); }
+    50% { opacity: 0.9; transform: scale(1.25); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 950px) { /* แท็บเล็ต */
+    .skills-container { grid-template-columns: repeat(2, 1fr); }
+    .works-container { grid-template-columns: repeat(2, 1fr); }
+    .contact-cards { grid-template-columns: 1fr; }
+    .about-highlights { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) { /* มือถือ */
+    .menu-toggle { display: flex; } /* เปิดใช้ปุ่มเมนูมือถือ */
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--header-bg);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 18px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        display: none;
+    }
+
+    .nav-menu.open { display: flex; } /* แสดงเมนูเมื่อกดปุ่ม */
+
+    .hero {
+        flex-direction: column-reverse; /* สลับให้รูปอยู่บน ข้อความอยู่ล่างบนมือถือ */
+        text-align: center;
+        padding-top: 35px;
+    }
+
+    .hero h1 { font-size: 36px; }
+    .typing-wrapper { justify-content: center; }
+    .hero-buttons { justify-content: center; }
+    .hero-image { width: 280px; height: 330px; }
+    .circle { width: 250px; height: 250px; }
+    .circle-ring { width: 270px; height: 270px; }
+
+    .skills-container,
+    .works-container {
+        grid-template-columns: 1fr; /* เรียงเป็นคอลัมน์เดียว */
+    }
+}
